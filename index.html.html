@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="A secure and anonymous crime reporting portal that allows individuals to report incidents and track their status.">
+
+    <meta name="theme-color" content="#0f172a">
+
+    <title>CrimeWatch | Anonymous Crime Reporting Portal</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="prohect.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="nav">
+
+        <div class="nav-container">
+
+            <a href="#" class="brand" data-go="home" aria-label="CrimeWatch Home">
+                <span aria-hidden="true">🛡️</span>
+                <span>CrimeWatch</span>
+            </a>
+
+            <nav aria-label="Main navigation">
+
+                <button type="button" data-go="home">Home</button>
+
+                <button type="button" data-go="report">Report Incident</button>
+
+                <button type="button" data-go="track">Track Report</button>
+
+                <button type="button" data-go="admin">Admin</button>
+
+                <button type="button" id="logoutBtn" hidden>Logout</button>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main id="main-content">
+
+        <!-- ================= HOME PAGE ================= -->
+
+        <section id="home" class="page hero">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    ANONYMOUS • SECURE • RESPONSIBLE
+                </span>
+
+                <h1>
+                    Your Voice Can Make
+                    <span>A Difference.</span>
+                </h1>
+
+                <p>
+                    Help create a safer community by reporting crimes
+                    and suspicious activities anonymously. Your identity
+                    is not required to submit a report.
+                </p>
+
+                <div class="row hero-actions">
+
+                    <button type="button" class="btn" data-go="report">
+                        Report an Incident →
+                    </button>
+
+                    <button type="button" class="btn ghost" data-go="track">
+                        Track Your Report
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="grid3">
+
+                <article class="card">
+                    <h3>01. Submit a Report</h3>
+                    <p>
+                        Select an incident category and provide
+                        relevant information about what happened.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h3>02. Receive Report ID</h3>
+                    <p>
+                        After submission, receive a unique Report ID
+                        to access your report status.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h3>03. Track Progress</h3>
+                    <p>
+                        Use your Report ID to check whether your
+                        report is pending, under review or resolved.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= REPORT PAGE ================= -->
+
+        <section id="report" class="page" hidden>
+
+            <div class="section-heading">
+
+                <span class="eyebrow">REPORT AN INCIDENT</span>
+
+                <h2>Submit Your Report</h2>
+
+                <p>
+                    Provide accurate information to help the
+                    concerned authorities understand the incident.
+                </p>
+
+            </div>
+
+            <form id="reportForm" class="card">
+
+                <h2>Incident Information</h2>
+
+                <label for="category">
+                    Incident Category
+
+                    <select id="category" required>
+                        <option value="">Select a category</option>
+                        <option>Theft</option>
+                        <option>Fraud</option>
+                        <option>Harassment</option>
+                        <option>Suspicious Activity</option>
+                        <option>Vandalism</option>
+                        <option>Cyber Crime</option>
+                        <option>Drug Activity</option>
+                        <option>Assault or Violence</option>
+                        <option>Domestic Violence</option>
+                        <option>Corruption or Bribery</option>
+                        <option>Other</option>
+                    </select>
+                </label>
+
+                <label for="location">
+                    Approximate Incident Location
+
+                    <input
+                        type="text"
+                        id="location"
+                        maxlength="200"
+                        placeholder="Example: Near Main Market, Jabalpur"
+                        required>
+                </label>
+
+                <label for="incidentDate">
+                    Date of Incident
+
+                    <input type="date" id="incidentDate" required>
+                </label>
+
+                <label for="description">
+                    Incident Description
+
+                    <textarea
+                        id="description"
+                        rows="6"
+                        maxlength="3000"
+                        placeholder="Describe what happened..."
+                        required></textarea>
+                </label>
+
+                <label for="evidence">
+                    Supporting Evidence
+                    <span>(Optional — Maximum 3 files)</span>
+
+                    <input
+                        type="file"
+                        id="evidence"
+                        multiple
+                        accept=".jpg,.jpeg,.png,.pdf">
+                </label>
+
+                <p class="hint">
+                    Accepted formats: JPG, PNG and PDF.
+                    Maximum file size: 5 MB per file.
+                </p>
+
+                <p class="hint">
+                    Avoid uploading files containing personal
+                    information or hidden location metadata.
+                </p>
+
+                <p id="reportErr" class="err" role="alert"></p>
+
+                <button type="submit" class="btn" id="submitBtn">
+                    Submit Report →
+                </button>
+
+            </form>
+
+            <!-- SUCCESS MESSAGE -->
+
+            <div id="reportDone" class="card center" hidden>
+
+                <h2>Report Submitted Successfully!</h2>
+
+                <p>Your unique Report ID is:</p>
+
+                <div class="rid" id="ridBox"></div>
+
+                <p>
+                    Please save this ID securely. You will need it
+                    to track your report.
+                </p>
+
+                <button type="button" class="btn" id="copyBtn">
+                    Copy Report ID
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= TRACK PAGE ================= -->
+
+        <section id="track" class="page" hidden>
+
+            <div class="section-heading">
+
+                <span class="eyebrow">REPORT TRACKING</span>
+
+                <h2>Track Your Report</h2>
+
+                <p>
+                    Enter your unique Report ID to check the
+                    latest available status.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h2>Enter Report ID</h2>
+
+                <form id="trackForm" class="row">
+
+                    <label for="trackId" class="sr-only">
+                        Report ID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="trackId"
+                        placeholder="CR-XXXXXXXXXX"
+                        required>
+
+                    <button type="submit" class="btn">
+                        Track Report
+                    </button>
+
+                </form>
+
+                <p id="trackErr" class="err" role="alert"></p>
+
+                <div id="trackResult" hidden>
+
+                    <!-- Changed from p to div -->
+                    <div id="trackInfo"></div>
+
+                    <span id="trackBadge" class="badge"></span>
+
+                    <p id="trackDates" class="hint"></p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ADMIN LOGIN ================= -->
+
+        <section id="login" class="page" hidden>
+
+            <form id="loginForm" class="card narrow">
+
+                <span class="eyebrow">ADMINISTRATION</span>
+
+                <h2>Administrator Login</h2>
+
+                <p>Authorized personnel only.</p>
+
+                <label for="user">
+                    Username
+
+                    <input
+                        type="text"
+                        id="user"
+                        autocomplete="username"
+                        required>
+                </label>
+
+                <label for="pass">
+                    Password
+
+                    <input
+                        type="password"
+                        id="pass"
+                        autocomplete="current-password"
+                        required>
+                </label>
+
+                <p id="loginErr" class="err" role="alert"></p>
+
+                <button type="submit" class="btn">
+                    Login to Dashboard
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- ================= ADMIN DASHBOARD ================= -->
+
+        <section id="admin" class="page" hidden>
+
+            <div class="section-heading">
+
+                <span class="eyebrow">ADMIN PANEL</span>
+
+                <h2>Dashboard Overview</h2>
+
+                <p>
+                    Monitor submitted reports and manage their
+                    current status.
+                </p>
+
+            </div>
+
+            <!-- STATISTICS -->
+
+            <div class="grid3 stats" id="statCards"></div>
+
+            <!-- ANALYTICS -->
+
+            <div class="grid2">
+
+                <div class="card">
+                    <h3>Reports by Category</h3>
+                    <canvas id="catChart"></canvas>
+                </div>
+
+                <div class="card">
+                    <h3>Reports by Status</h3>
+                    <canvas id="statusChart"></canvas>
+                </div>
+
+            </div>
+
+            <!-- REPORT MANAGEMENT -->
+
+            <div class="card">
+
+                <h2>Report Management</h2>
+
+                <p class="hint">
+                    Filter and review submitted incident reports.
+                </p>
+
+                <!-- FILTERS -->
+
+                <div class="row wrap">
+
+                    <select id="fStatus" aria-label="Filter by status">
+                        <option value="">All Statuses</option>
+                        <option>Pending</option>
+                        <option>Under Review</option>
+                        <option>Resolved</option>
+                        <option>Rejected</option>
+                    </select>
+
+                    <select id="fCategory" aria-label="Filter by category">
+                        <option value="">All Categories</option>
+                        <option>Theft</option>
+                        <option>Fraud</option>
+                        <option>Harassment</option>
+                        <option>Suspicious Activity</option>
+                        <option>Vandalism</option>
+                        <option>Cyber Crime</option>
+                        <option>Drug Activity</option>
+                        <option>Assault or Violence</option>
+                        <option>Domestic Violence</option>
+                        <option>Corruption or Bribery</option>
+                        <option>Other</option>
+                    </select>
+
+                    <select id="fFlag" aria-label="Filter by report classification">
+                        <option value="">All Reports</option>
+                        <option value="spam">Spam Reports</option>
+                        <option value="duplicate">Possible Duplicates</option>
+                    </select>
+
+                </div>
+
+                <!-- REPORT TABLE -->
+
+                <div class="scroll">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Report ID</th>
+                                <th>Category</th>
+                                <th>Location</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="rows"></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- REPORT DETAILS -->
+
+            <div class="card" id="detail" hidden>
+
+                <h2 id="dId"></h2>
+
+                <p class="hint" id="dMeta"></p>
+
+                <p class="desc" id="dDesc"></p>
+
+                <div id="dFiles"></div>
+
+                <div class="row wrap">
+
+                    <label for="dStatus">
+                        Update Report Status
+
+                        <select id="dStatus">
+                            <option>Pending</option>
+                            <option>Under Review</option>
+                            <option>Resolved</option>
+                            <option>Rejected</option>
+                        </select>
+                    </label>
+
+                    <label for="dCategory">
+                        Update Category
+
+                        <select id="dCategory">
+                            <option>Theft</option>
+                            <option>Fraud</option>
+                            <option>Harassment</option>
+                            <option>Suspicious Activity</option>
+                            <option>Vandalism</option>
+                            <option>Cyber Crime</option>
+                            <option>Drug Activity</option>
+                            <option>Assault or Violence</option>
+                            <option>Domestic Violence</option>
+                            <option>Corruption or Bribery</option>
+                            <option>Other</option>
+                        </select>
+                    </label>
+
+                    <!-- Changed button to select -->
+                    <label for="dSpam">
+                        Report Classification
+
+                        <select id="dSpam">
+                            <option value="false">Normal Report</option>
+                            <option value="true">Spam Report</option>
+                        </select>
+                    </label>
+
+                </div>
+
+                <!-- Added missing update button -->
+                <button type="button" class="btn" id="updateReportBtn">
+                    Update Report
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            <strong>CrimeWatch</strong> — Anonymous Crime Reporting Portal
+        </p>
+
+        <p>
+            This is an academic project and is not an official
+            police platform.
+        </p>
+
+        <p>
+            In an emergency in India, contact emergency services
+            at <strong>112</strong>.
+        </p>
+
+        <p class="hint">
+            © 2026 CrimeWatch. All rights reserved.
+        </p>
+
+    </footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="project.js"></script>
+
+
+
+</body>
+
+</html>
